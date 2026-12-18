@@ -675,6 +675,10 @@ test_statusline() {
   head -1 out | has '5h [▰▱▁]\{20\} 48%/50%$'
   # (✨ and 🏠 take two columns each)
   test "$(head -1 out | sed "s/✨/xx/; s/🏠/xx/" | wc -m)" = 117
+  # STATUSLINE_BUDDY_COLS more are left for the /buddy companion
+  clod bash -c 'COLUMNS=120 STATUSLINE_BUDDY_COLS=16 bash /etc/clod-shared/statusline.sh < /workspace/input.json' |
+    sed 's/\x1b\[[0-9;]*m//g' > out
+  test "$(head -1 out | sed "s/✨/xx/; s/🏠/xx/" | wc -m)" = 101
 }
 
 test_port() {
