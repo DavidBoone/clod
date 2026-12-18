@@ -28,6 +28,10 @@ shared `CLAUDE.md` beside the `AGENTS.md`. Until `~/.clod/shared` exists, clod m
   window has passed. Its last usage cell is red when usage is ahead, yellow
   when it's within 5 points behind, and green otherwise; any usage past the
   elapsed part is red.
+  Claude Code's `/buddy` companion sits beside the statusline and covers its
+  right end, and the statusline can't tell whether it's showing: with the
+  buddy, set `STATUSLINE_BUDDY_COLS` to the columns to leave it (16 does),
+  in the `env` of your `settings.json` or in a project's `.envrc`.
 - `settings.json` turns that statusline on.
 
 To customise them, make your own copy and edit that:
